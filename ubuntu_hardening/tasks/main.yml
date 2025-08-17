@@ -1,0 +1,23 @@
+- name: Include update tasks
+  include_tasks: updates.yml
+
+- name: Include user setup
+  include_tasks: users.yml
+
+- name: Include GRUB hardening
+  include_tasks: grub.yml
+
+- name: Include AppArmor enforcement
+  include_tasks: apparmor.yml
+
+- name: Include audit configuration
+  include_tasks: audit.yml
+
+- name: Include GNOME lockdown
+  include_tasks: gnome.yml
+
+- name: Include privacy settings
+  include_tasks: privacy.yml
+
+- name: Include firewall setup
+  include_tasks: firewall.yml

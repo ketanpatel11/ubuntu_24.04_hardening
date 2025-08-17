@@ -1,0 +1,18 @@
+- name: Disable apport and whoopsie
+  systemd:
+    name: "{{ item }}"
+    enabled: no
+    state: stopped
+    masked: yes
+  loop:
+    - apport.service
+    - whoopsie.service
+
+- name: Disable crash reporting
+  replace:
+    path: "{{ item }}"
+    regexp: '^enabled=1$'
+    replace: 'enabled=0'
+  loop:
+    - /etc/default/apport
+    - /etc/default/whoopsie

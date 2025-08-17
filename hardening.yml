@@ -1,0 +1,9 @@
+- name: Harden Ubuntu 24.04 system
+  hosts: all
+  become: yes
+  vars:
+    admin_user: "your_admin_user"
+    primary_user: "your_standard_user"
+    grub_passphrase: "your_secure_passphrase"
+  roles:
+    - ubuntu_hardening

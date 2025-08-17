@@ -1,0 +1,26 @@
+- name: Add audit rules for /tmp
+  copy:
+    dest: /etc/audit/rules.d/tmp-monitor.rules
+    content: |
+      -w /tmp/ -p wa -k tmp_write
+      -w /tmp/ -p x -k tmp_exec
+    owner: root
+    group: root
+    mode: '0640'
+
+- name: Add audit rules for admin home access
+  copy:
+    dest: /etc/audit/rules.d/admin-home-watch.rules
+    content: |
+      -a always,exit -F dir=/home/ -F uid=0 -C auid!=obj_uid -k admin_home_user
+    owner: root
+    group: root
+    mode: '0640'
+
+- name: Apply audit rules
+  command: augenrules
+
+- name: Restart auditd
+  service:
+    name: auditd
+    state: restarted

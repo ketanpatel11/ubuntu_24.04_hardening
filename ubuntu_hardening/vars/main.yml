@@ -1,0 +1,5 @@
+required_packages:
+  - apparmor-profiles
+  - apparmor-utils
+  - auditd
+  - libpam-pwquality

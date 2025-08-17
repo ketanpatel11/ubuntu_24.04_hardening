@@ -1,0 +1,19 @@
+- name: Set GRUB superuser
+  lineinfile:
+    path: /etc/grub.d/40_custom
+    line: "set superusers=\"{{ grub_superuser }}\""
+    create: yes
+
+- name: Set GRUB password
+  shell: |
+    echo -e "{{ grub_passphrase }}\n{{ grub_passphrase }}" | grub-mkpasswd-pbkdf2 | tail -n1 | awk -F" " '{print "password_pbkdf2 {{ grub_superuser }} " $7}'
+  register: grub_password
+
+- name: Add GRUB password line
+  lineinfile:
+    path: /etc/grub.d/40_custom
+    line: "{{ grub_password.stdout }}"
+    insertafter: 'set superusers=".*"'
+
+- name: Update GRUB config
+  command: update-grub

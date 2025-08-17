@@ -1,0 +1,7 @@
+- name: Enforce AppArmor profiles
+  shell: |
+    for profile in /etc/apparmor.d/*; do
+      aa-enforce "$profile" 2>/dev/null
+    done
+  args:
+    executable: /bin/bash

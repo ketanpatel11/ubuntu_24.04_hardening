@@ -1,0 +1,4 @@
+admin_user: ""
+primary_user: ""
+grub_superuser: "sysadmin"
+grub_passphrase: ""
